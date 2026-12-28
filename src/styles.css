@@ -1,0 +1,208 @@
+:root {
+  --ink: #ece7df;
+  --dim: #9a938a;
+  --faint: #6b655e;
+  --bg: #0a0d10;
+  --panel: #12171b;
+  --line: #232a30;
+  --amber: #e0a860;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1b2229 0%, transparent 70%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dim { color: var(--dim); }
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  text-align: center;
+  padding: clamp(3rem, 9vw, 6rem) 1.5rem clamp(2rem, 5vw, 3.5rem);
+}
+
+.eyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 16vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em; /* keeps the tracked title optically centred */
+}
+
+.tagline {
+  margin: 1.6rem auto 0;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-style: italic;
+  color: var(--dim);
+}
+
+/* ---------- layout ---------- */
+
+main {
+  width: min(1100px, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-bottom: 4rem;
+}
+
+section + section {
+  margin-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+h2 {
+  margin: 0 0 0.9rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+  letter-spacing: 0.01em;
+}
+
+.lede {
+  margin: 0 0 1.75rem;
+  max-width: 62ch;
+  color: var(--dim);
+}
+
+/* ---------- player ---------- */
+
+.frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -40px #000, 0 0 0 1px #ffffff08 inset;
+}
+
+.frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.player-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  justify-content: space-between;
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+
+/* ---------- stills ---------- */
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+figure { margin: 0; }
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.84rem;
+  color: var(--dim);
+}
+
+/* ---------- file list ---------- */
+
+.file-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.file-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.9rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.file-list a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid #ffffff2e;
+}
+
+.file-list a:hover,
+.file-list a:focus-visible {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.file-list .size {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+footer p { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame, figure img { transition: border-color 0.3s ease; }
+  .frame:hover, figure:hover img { border-color: #3a444d; }
+}

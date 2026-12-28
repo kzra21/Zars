@@ -1,0 +1,13 @@
+{
+  "name": "zars",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Preview app for HUM, a short film about a town built out of voices.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
