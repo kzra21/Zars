@@ -1,28 +1,61 @@
 :root {
-  --ink: #ece7df;
-  --dim: #9a938a;
-  --faint: #6b655e;
-  --bg: #0a0d10;
-  --panel: #12171b;
-  --line: #232a30;
-  --amber: #e0a860;
+  color-scheme: dark;
+
+  --ink: #f2eee8;
+  --dim: #9c948a;
+  --faint: #6a645d;
+
+  --bg: #05070a;
+  --bg-lift: #0b1014;
+  --panel: #0e1317;
+  --line: #1e262c;
+  --line-soft: #161c21;
+
+  --amber: #e3ab63;
+  --amber-glow: #e3ab6326;
+
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --column: 1000px;
+  --radius: 6px;
 }
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
 
 body {
+  position: relative;
   margin: 0;
+  min-height: 100vh;
   background:
-    radial-gradient(1200px 600px at 50% -10%, #1b2229 0%, transparent 70%),
+    radial-gradient(900px 520px at 50% -8%, #1a2430 0%, transparent 68%),
+    radial-gradient(700px 400px at 50% 118%, #101a1f 0%, transparent 72%),
     var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Deep vignette so the page falls away at the edges. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 45%, #000000b3 100%);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 .sr-only {
@@ -40,13 +73,14 @@ body {
 
 .masthead {
   text-align: center;
-  padding: clamp(3rem, 9vw, 6rem) 1.5rem clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(3.5rem, 10vw, 7rem) 1.5rem clamp(2.25rem, 5vw, 3.75rem);
 }
 
 .eyebrow {
-  margin: 0 0 1.1rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.42em;
+  margin: 0 0 1.15rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.44em;
+  text-indent: 0.44em;
   text-transform: uppercase;
   color: var(--amber);
 }
@@ -56,13 +90,14 @@ body {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(3.5rem, 16vw, 8.5rem);
-  line-height: 0.92;
+  line-height: 0.9;
   letter-spacing: 0.16em;
   text-indent: 0.16em; /* keeps the tracked title optically centred */
+  text-shadow: 0 0 70px #e3ab6314;
 }
 
 .tagline {
-  margin: 1.6rem auto 0;
+  margin: 1.7rem auto 0;
   max-width: 34ch;
   font-family: var(--serif);
   font-size: clamp(1rem, 2.4vw, 1.2rem);
@@ -73,17 +108,25 @@ body {
 /* ---------- layout ---------- */
 
 main {
-  width: min(1100px, 100% - 2.5rem);
+  width: min(var(--column), 100% - 2.5rem);
   margin-inline: auto;
-  padding-bottom: 4rem;
+  padding-bottom: 4.5rem;
 }
 
 section + section {
-  margin-top: clamp(3.5rem, 9vw, 6rem);
+  margin-top: clamp(3.75rem, 9vw, 6rem);
+}
+
+/* Every block inside the column is centred on the same axis. */
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 h2 {
   margin: 0 0 0.9rem;
+  align-self: stretch;
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(1.35rem, 3.4vw, 1.75rem);
@@ -92,19 +135,37 @@ h2 {
 
 .lede {
   margin: 0 0 1.75rem;
+  align-self: stretch;
   max-width: 62ch;
   color: var(--dim);
 }
 
 /* ---------- player ---------- */
 
+.player-shell { width: 100%; }
+
 .frame {
   position: relative;
+  width: 100%;
+  margin-inline: auto;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: #000;
   overflow: hidden;
-  box-shadow: 0 30px 80px -40px #000, 0 0 0 1px #ffffff08 inset;
+  box-shadow:
+    0 44px 90px -46px #000,
+    0 10px 30px -18px #000,
+    0 0 0 1px #ffffff0a inset,
+    0 0 70px -28px var(--amber-glow);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px #ffffff0d inset;
 }
 
 .frame video {
@@ -112,6 +173,7 @@ h2 {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
+  accent-color: var(--amber);
 }
 
 .player-meta {
@@ -119,7 +181,11 @@ h2 {
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
   justify-content: space-between;
-  margin: 0.85rem 0 0;
+  align-items: baseline;
+  width: 100%;
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-soft);
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   color: var(--dim);
@@ -127,32 +193,53 @@ h2 {
 
 /* ---------- stills ---------- */
 
+.stills { width: 100%; }
+
 .grid {
   display: grid;
+  width: 100%;
+  margin-inline: auto;
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  justify-content: center;
+  align-items: start;
 }
 
-figure { margin: 0; }
+figure {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+}
 
+/* One shared frame shape keeps both stills exactly the same size,
+   with the image centred inside it whatever its own proportions. */
 figure img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  object-position: center;
   border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(80% 80% at 50% 50%, #131a20 0%, var(--panel) 100%);
+  box-shadow: 0 26px 60px -40px #000;
 }
 
 figcaption {
-  margin-top: 0.7rem;
+  margin-top: 0.75rem;
   font-size: 0.84rem;
   color: var(--dim);
+  text-align: center;
 }
 
 /* ---------- file list ---------- */
 
+.assets { width: 100%; }
+
 .file-list {
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -166,7 +253,7 @@ figcaption {
   align-items: baseline;
   justify-content: space-between;
   padding: 0.9rem 0.15rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-soft);
   font-size: 0.9rem;
 }
 
@@ -191,11 +278,12 @@ figcaption {
 /* ---------- footer ---------- */
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 2rem 1.5rem 3rem;
+  border-top: 1px solid var(--line-soft);
+  padding: 2rem 1.5rem 3.5rem;
   text-align: center;
   font-size: 0.75rem;
   letter-spacing: 0.28em;
+  text-indent: 0.28em;
   text-transform: uppercase;
   color: var(--faint);
 }
@@ -203,6 +291,12 @@ footer {
 footer p { margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame, figure img { transition: border-color 0.3s ease; }
-  .frame:hover, figure:hover img { border-color: #3a444d; }
+  .frame, figure img { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+  .frame:hover { border-color: #2c363e; }
+  figure:hover img { border-color: #2c363e; }
+}
+
+@media (max-width: 640px) {
+  main { width: min(var(--column), 100% - 2rem); }
+  .grid { gap: 1.25rem; }
 }
