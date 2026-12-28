@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUM — Zars</title>
+  <meta name="description" content="HUM: a short film about a town whose houses are built from the voices of the families inside them.">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">Zars presents</p>
+    <h1>HUM</h1>
+    <p class="tagline">A town built out of voices, and the one house that never stopped singing.</p>
+  </header>
+
+  <main>
+    <section class="player-shell" aria-labelledby="watch">
+      <h2 id="watch" class="sr-only">Watch the film</h2>
+      <div class="frame">
+        <video id="player" controls playsinline preload="metadata" poster="/public/media/poster.jpg">
+          <source src="/public/media/HUM.mp4" type="video/mp4">
+          Your browser can’t play this film.
+          <a href="/public/media/HUM.mp4">Download it instead.</a>
+        </video>
+      </div>
+      <p class="player-meta">
+        <span id="clock" aria-live="off">0:00 / 1:26</span>
+        <span class="dim">86 seconds · 1280×720 · stereo</span>
+      </p>
+    </section>
+
+    <section class="stills" aria-labelledby="stills-heading">
+      <h2 id="stills-heading">Cut from two stills</h2>
+      <p class="lede">The film was assembled from these two generated images, with slow camera moves, grain and a score built from a 55&nbsp;Hz hum.</p>
+      <div class="grid">
+        <figure>
+          <img src="/public/media/town.jpg" loading="lazy"
+               alt="A small town at blue hour, every house glowing faintly from inside, the air above each roof rippling with visible sound.">
+          <figcaption>The town — every house exhaling its own sound.</figcaption>
+        </figure>
+        <figure>
+          <img src="/public/media/boy.jpg" loading="lazy"
+               alt="A ten-year-old boy in a worn olive jacket standing alone in a stripped, sunlit room.">
+          <figcaption>The boy — the last child on the street.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="assets" aria-labelledby="files-heading">
+      <h2 id="files-heading">Film files</h2>
+      <ul id="assets" class="file-list">
+        <li class="dim">Loading…</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Zars · 2026</p>
+  </footer>
+
+  <script src="/src/app.js"></script>
+</body>
+</html>
